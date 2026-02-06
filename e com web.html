@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Hub - Premium Clothing Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Filter Section */
+        .filters {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Products Grid */
+        .products-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+            text-align: center;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .brand {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            color: #333;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-cart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .add-to-cart {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #5568d3;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            align-items: center;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background: #f0f0f0;
+            overflow: hidden;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-brand {
+            color: #667eea;
+            font-size: 0.85rem;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 0.5rem;
+        }
+
+        .remove-item {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .checkout-btn:hover {
+            background: #5568d3;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🛍️ Fashion Hub</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#boys">Boys</a></li>
+                <li><a href="#girls">Girls</a></li>
+                <li>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Welcome to Fashion Hub</h1>
+        <p>Discover the latest trends in boys and girls fashion from top brands</p>
+    </section>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+        <button class="filter-btn" onclick="filterProducts('boys')">Boys</button>
+        <button class="filter-btn" onclick="filterProducts('girls')">Girls</button>
+        <button class="filter-btn" onclick="filterProducts('nike')">Nike</button>
+        <button class="filter-btn" onclick="filterProducts('adidas')">Adidas</button>
+        <button class="filter-btn" onclick="filterProducts('zara')">Zara</button>
+        <button class="filter-btn" onclick="filterProducts('h&m')">H&M</button>
+    </div>
+
+    <div class="products-container">
+        <h2 class="section-title" id="boys">Boys Collection</h2>
+        <div class="products-grid" id="boysProducts"></div>
+
+        <h2 class="section-title" id="girls">Girls Collection</h2>
+        <div class="products-grid" id="girlsProducts"></div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">Rs 0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Fashion Hub. Premium Clothing for Everyone.</p>
+    </footer>
+
+    <script>
+        // Products Data
+        const products = [
+            // Boys Products
+            {
+                id: 1,
+                name: "Classic Cotton T-Shirt",
+                brand: "Nike",
+                category: "boys",
+                price: 2500,
+                description: "Comfortable cotton t-shirt for everyday wear",
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Sports Track Pants",
+                brand: "Adidas",
+                category: "boys",
+                price: 3500,
+                description: "Premium quality track pants for sports",
+                image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&h=500&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Denim Jacket",
+                brand: "Zara",
+                category: "boys",
+                price: 5500,
+                description: "Stylish denim jacket for cool weather",
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&h=500&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Casual Shorts",
+                brand: "H&M",
+                category: "boys",
+                price: 1800,
+                description: "Comfortable shorts for casual outings",
+                image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500&h=500&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Hoodie Sweatshirt",
+                brand: "Nike",
+                category: "boys",
+                price: 4200,
+                description: "Warm and cozy hoodie for winter",
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&h=500&fit=crop"
+            },
+            {
+                id: 6,
+                name: "Polo Shirt",
+                brand: "Adidas",
+                category: "boys",
+                price: 2800,
+                description: "Smart casual polo shirt",
+                image: "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=500&h=500&fit=crop"
+            },
+            {
+                id: 7,
+                name: "Cargo Pants",
+                brand: "Zara",
+                category: "boys",
+                price: 3800,
+                description: "Trendy cargo pants with multiple pockets",
+                image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&h=500&fit=crop"
+            },
+            {
+                id: 8,
+                name: "Sports Shoes",
+                brand: "Nike",
+                category: "boys",
+                price: 6500,
+                description: "High-performance sports shoes",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop"
+            },
+
+            // Girls Products
+            {
+                id: 9,
+                name: "Floral Summer Dress",
+                brand: "Zara",
+                category: "girls",
+                price: 4500,
+                description: "Beautiful floral dress for summer",
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&h=500&fit=crop"
+            },
+            {
+                id: 10,
+                name: "Denim Skirt",
+                brand: "H&M",
+                category: "girls",
+                price: 2200,
+                description: "Classic denim skirt for casual wear",
+                image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=500&h=500&fit=crop"
+            },
+            {
+                id: 11,
+                name: "Crop Top",
+                brand: "Nike",
+                category: "girls",
+                price: 1900,
+                description: "Stylish crop top for sports and casual",
+                image: "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?w=500&h=500&fit=crop"
+            },
+            {
+                id: 12,
+                name: "Leggings Set",
+                brand: "Adidas",
+                category: "girls",
+                price: 3200,
+                description: "Comfortable leggings for active lifestyle",
+                image: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=500&h=500&fit=crop"
+            },
+            {
+                id: 13,
+                name: "Winter Coat",
+                brand: "Zara",
+                category: "girls",
+                price: 7500,
+                description: "Elegant winter coat for cold weather",
+                image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&h=500&fit=crop"
+            },
+            {
+                id: 14,
+                name: "Party Dress",
+                brand: "H&M",
+                category: "girls",
+                price: 5200,
+                description: "Gorgeous party dress for special occasions",
+                image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500&h=500&fit=crop"
+            },
+            {
+                id: 15,
+                name: "Casual Jeans",
+                brand: "Zara",
+                category: "girls",
+                price: 3600,
+                description: "Comfortable jeans for everyday wear",
+                image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=500&fit=crop"
+            },
+            {
+                id: 16,
+                name: "Sports Bra",
+                brand: "Nike",
+                category: "girls",
+                price: 2100,
+                description: "High-support sports bra for workouts",
+                image: "https://images.unsplash.com/photo-1556227834-09f1de7a7d14?w=500&h=500&fit=crop"
+            },
+            {
+                id: 17,
+                name: "Cardigan Sweater",
+                brand: "H&M",
+                category: "girls",
+                price: 3400,
+                description: "Cozy cardigan for layering",
+                image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&h=500&fit=crop"
+            },
+            {
+                id: 18,
+                name: "Sneakers",
+                brand: "Adidas",
+                category: "girls",
+                price: 5800,
+                description: "Trendy sneakers for everyday style",
+                image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500&h=500&fit=crop"
+            }
+        ];
+
+        let cart = [];
+
+        // Display Products
+        function displayProducts() {
+            const boysGrid = document.getElementById('boysProducts');
+            const girlsGrid = document.getElementById('girlsProducts');
+
+            boysGrid.innerHTML = '';
+            girlsGrid.innerHTML = '';
+
+            const boysProducts = products.filter(p => p.category === 'boys');
+            const girlsProducts = products.filter(p => p.category === 'girls');
+
+            boysProducts.forEach(product => {
+                boysGrid.innerHTML += createProductCard(product);
+            });
+
+            girlsProducts.forEach(product => {
+                girlsGrid.innerHTML += createProductCard(product);
+            });
+        }
+
+        function createProductCard(product) {
+            return `
+                <div class="product-card" data-category="${product.category}" data-brand="${product.brand.toLowerCase()}">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div class="brand">${product.brand}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="price-cart">
+                            <div class="price">Rs ${product.price.toLocaleString()}</div>
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Filter Products
+        function filterProducts(filter) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.product-card');
+            
+            cards.forEach(card => {
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                } else if (filter === 'boys' || filter === 'girls') {
+                    card.style.display = card.dataset.category === filter ? 'block' : 'none';
+                } else {
+                    card.style.display = card.dataset.brand === filter ? 'block' : 'none';
+                }
+            });
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCart();
+            
+            // Show feedback
+            alert(`${product.name} added to cart!`);
+        }
+
+        // Update Cart
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            cartCount.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+                cartTotal.textContent = 'Rs 0';
+                return;
+            }
+
+            let total = 0;
+            cartItems.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-brand">${item.brand}</div>
+                            <div class="cart-item-price">Rs ${item.price.toLocaleString()}</div>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+                    </div>
+                `;
+            });
+
+            cartTotal.textContent = `Rs ${total.toLocaleString()}`;
+        }
+
+        // Remove from Cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Toggle Cart Modal
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            alert(`Thank you for your order!\nTotal: Rs ${total.toLocaleString()}\n\nYour order will be processed soon.`);
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        // Initialize
+        displayProducts();
+    </script>
+</body>
+</html>
